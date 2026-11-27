@@ -1,45 +1,86 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="hero">
-  <h1>テスト前の「わからない」を、<br class="sp">写真1枚で質問しよう</h1>
-  <p>問題集のページを撮って投稿するだけ。わかる人が答えてくれます。</p>
+<section class="hero inner">
+  <p class="kicker mono">35.6812° N, 139.7671° E — テスト前の高校生のための掲示板</p>
+  <div class="hero-row">
+    <h1>まなボード<span class="year">(2026)</span></h1>
+    <p class="tagline">一問ずつ。<br>一日ずつ。<br><span class="accent">いっしょに。</span></p>
+  </div>
+  <p class="lead">問題集のページを撮って、写真1枚で質問。わかる人が、答えと考え方を教えてくれます。登録はいりません。</p>
 </section>
 
-<nav class="tabs" aria-label="科目">
-  <a href="{{ url_for('index') }}" class="{{ 'active' if not current }}">すべて</a>
-  {% for s in subjects %}
-  <a href="{{ url_for('index', subject=s) }}" class="{{ 'active' if current == s }}">{{ s }}</a>
-  {% endfor %}
-</nav>
-
-{% if posts %}
-<ul class="post-list">
-  {% for p in posts %}
-  <li>
-    <a class="post-card" href="{{ url_for('detail', post_id=p.id) }}">
-      {% if p.image %}
-      <img class="thumb" src="{{ url_for('image', name=p.image) }}" alt="" loading="lazy">
-      {% endif %}
-      <div class="post-card-body">
-        <div class="meta">
-          <span class="tag">{{ p.subject }}</span>
-          {% if p.solved %}<span class="badge solved">解決済み</span>
-          {% else %}<span class="badge open">回答募集中</span>{% endif %}
-        </div>
-        <h2>{{ p.title }}</h2>
-        <p class="sub">
-          {{ p.nickname }} ・ {{ p.created | jtime }}
-          ・ 回答 {{ p.reply_count }} ・ 知りたい {{ p.metoo }}
-        </p>
-      </div>
-    </a>
-  </li>
-  {% endfor %}
-</ul>
-{% else %}
-<div class="empty">
-  <p>{{ current ~ 'の' if current }}質問はまだありません。</p>
-  <a class="btn" href="{{ url_for('new_post', subject=current or '') }}">最初の質問をする</a>
+<div class="inner" aria-hidden="true">
+  <div class="tiles">
+    {% for k in "cdqcqdcqdcqcdqcq" %}<span class="{{ k }}"></span>{% endfor %}
+  </div>
 </div>
-{% endif %}
+
+<section id="questions" class="section inner">
+  <div class="section-head">
+    <h2><span class="num">I —</span>{{ current ~ 'の質問' if current else '新しい質問' }}</h2>
+    <nav class="tabs" aria-label="科目">
+      <a href="{{ url_for('index') }}#questions" class="{{ 'active' if not current }}">{{ '(すべて)' if not current else 'すべて' }}</a>
+      {% for s in subjects %}
+      <a href="{{ url_for('index', subject=s) }}#questions" class="{{ 'active' if current == s }}">{{ '(' ~ s ~ ')' if current == s else s }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+
+  {% if posts %}
+  <ul class="post-list">
+    {% for p in posts %}
+    <li>
+      <a class="post-row" href="{{ url_for('detail', post_id=p.id) }}">
+        <span class="no">No.{{ '%03d' % loop.revindex }}</span>
+        {% if p.image %}
+        <img class="thumb" src="{{ url_for('image', name=p.image) }}" alt="" loading="lazy">
+        {% else %}
+        <span class="thumb paper" aria-hidden="true"></span>
+        {% endif %}
+        <span class="main">
+          <span class="subject">{{ p.subject }}</span>
+          <span class="title">{{ p.title }}</span>
+        </span>
+        <span class="counts">回答 {{ p.reply_count }}<br>知りたい {{ p.metoo }}</span>
+        <span class="status">{{ '解決済み' if p.solved else '回答募集中' }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty">
+    <p>{{ current ~ 'の' if current }}質問はまだありません。</p>
+    <a class="btn" href="{{ url_for('new_post', subject=current or '') }}">最初の質問をする</a>
+  </div>
+  {% endif %}
+</section>
+
+<section class="section inner">
+  <div class="section-head">
+    <h2><span class="num">II —</span>使い方</h2>
+  </div>
+  <ol class="steps">
+    <li>
+      <p class="mono">01</p>
+      <h3>撮って、質問する</h3>
+      <p>わからない問題を撮って、科目を選んで投稿。どこまでわかったかも書くと、答えてもらいやすくなります。</p>
+    </li>
+    <li>
+      <p class="mono">02</p>
+      <h3>「わたしも知りたい」</h3>
+      <p>同じところでつまずいたら押す。数が多いほど、みんながつまずいている問題だとわかります。</p>
+    </li>
+    <li>
+      <p class="mono">03</p>
+      <h3>わかったら「解決！」</h3>
+      <p>質問した本人だけが押せます。解決した質問は、あとから見る人の参考書になります。</p>
+    </li>
+  </ol>
+</section>
+
+<section class="cta inner">
+  <p class="mono">III — いっしょに</p>
+  <h2>「わからない」を、<br>ひとりで抱えない。</h2>
+  <a class="btn btn-large" href="{{ url_for('new_post') }}">質問する</a>
+</section>
 {% endblock %}

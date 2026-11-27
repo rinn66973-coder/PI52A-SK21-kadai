@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>使い方 | まなボード</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,36 +14,60 @@
     <div class="inner">
       <a class="logo" href="index.html">まなボード</a>
       <nav>
+        <a href="index.html">質問</a>
         <a href="index.html">使い方</a>
-        <span class="small">掲示板は準備中</span>
+        <span class="sub">掲示板は準備中</span>
       </nav>
     </div>
   </header>
 
-  <main class="inner">
-    <section class="hero">
-      <h1>まなボードの使い方</h1>
-      <p>定期テスト前の高校生のための、質問と教え合いの掲示板です。</p>
+  <main>
+    <section class="hero inner">
+      <p class="kicker mono">35.6812° N, 139.7671° E — テスト前の高校生のための掲示板</p>
+      <div class="hero-row">
+        <h1>使い方<span class="year">(2026)</span></h1>
+        <p class="tagline">一問ずつ。<br>一日ずつ。<br><span class="accent">いっしょに。</span></p>
+      </div>
+      <p class="lead">まなボードは、定期テスト前の高校生のための、質問と教え合いの掲示板です。</p>
     </section>
 
-    <ol class="steps">
-      <li class="card">
-        <h2>1. 写真を撮って質問する</h2>
-        <p>わからない問題を撮って、科目を選んで投稿します。どこまでわかったかも書くと、答えてもらいやすくなります。</p>
-      </li>
-      <li class="card">
-        <h2>2. 同じところがわからないなら「わたしも知りたい」</h2>
-        <p>押された数が多い質問ほど、みんながつまずいているところ。答える人も、どこから教えればいいかがわかります。</p>
-      </li>
-      <li class="card">
-        <h2>3. わかったら「解決！」</h2>
-        <p>質問した本人だけが押せます。解決済みの質問は、あとから見る人の参考書になります。</p>
-      </li>
-    </ol>
+    <div class="inner" aria-hidden="true">
+      <div class="tiles">
+        <span class="c"></span><span class="d"></span><span class="q"></span><span class="c"></span>
+        <span class="q"></span><span class="d"></span><span class="c"></span><span class="q"></span>
+        <span class="d"></span><span class="c"></span><span class="q"></span><span class="c"></span>
+        <span class="d"></span><span class="q"></span><span class="c"></span><span class="q"></span>
+      </div>
+    </div>
 
-    <section class="card rules">
-      <h2>みんなで守るルール</h2>
-      <ul>
+    <section class="section inner">
+      <div class="section-head">
+        <h2><span class="num">I —</span>3つのステップ</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <p class="mono">01</p>
+          <h3>撮って、質問する</h3>
+          <p>わからない問題を撮って、科目を選んで投稿。どこまでわかったかも書くと、答えてもらいやすくなります。</p>
+        </li>
+        <li>
+          <p class="mono">02</p>
+          <h3>「わたしも知りたい」</h3>
+          <p>同じところでつまずいたら押す。数が多いほど、みんながつまずいている問題だとわかります。</p>
+        </li>
+        <li>
+          <p class="mono">03</p>
+          <h3>わかったら「解決！」</h3>
+          <p>質問した本人だけが押せます。解決した質問は、あとから見る人の参考書になります。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section inner">
+      <div class="section-head">
+        <h2><span class="num">II —</span>みんなで守るルール</h2>
+      </div>
+      <ul class="rules">
         <li>名前・学校名・顔など、個人がわかるものは書かない・写さない</li>
         <li>答えだけでなく、考え方も教えてあげる</li>
         <li>人を傷つけることは書かない</li>
@@ -48,12 +75,18 @@
       </ul>
     </section>
 
-    <p class="center small">掲示板機能はもうすぐ公開します。</p>
+    <section class="cta inner">
+      <p class="mono">III — いっしょに</p>
+      <h2>「わからない」を、<br>ひとりで抱えない。</h2>
+      <p class="sub">掲示板機能はもうすぐ公開します。</p>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="inner">
-      <p>まなボード — テスト前の「わからない」を、みんなで解決。</p>
+      <span>まなボード (2026)</span>
+      <span>名前・学校名・顔は、書かない・写さない。</span>
+      <a href="#">上へ ↑</a>
     </div>
   </footer>
 </body>
