@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}まなボード{% endblock %} | テスト前のわからないを、みんなで解決</title>
+  <meta name="description" content="まなボードは、定期テスト前の高校生が、わからない問題を写真で質問し合える掲示板です。">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="{{ url_for('index') }}">まなボード</a>
+      <nav>
+        <a href="{{ url_for('about') }}">使い方</a>
+        <a class="btn btn-small" href="{{ url_for('new_post') }}">質問する</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="inner">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>まなボード — テスト前の「わからない」を、みんなで解決。</p>
+      <p class="small">名前や学校名など、個人がわかることは書かないでね。</p>
+    </div>
+  </footer>
+</body>
+</html>

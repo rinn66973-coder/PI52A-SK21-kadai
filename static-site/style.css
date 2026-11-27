@@ -1,0 +1,159 @@
+/* まなボード — シンプルなスタイル */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #222;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+img { max-width: 100%; vertical-align: bottom; }
+a { color: #0645ad; }
+
+.inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ヘッダー */
+.site-header { border-bottom: 1px solid #ddd; }
+.site-header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+.logo {
+  color: #222;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.site-header nav { display: flex; align-items: center; gap: 16px; }
+
+/* ボタン */
+.btn {
+  display: inline-block;
+  background: #fff;
+  color: #222;
+  border: 1px solid #888;
+  border-radius: 4px;
+  padding: 6px 16px;
+  font: inherit;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: #f2f2f2; }
+.btn:disabled { color: #999; border-color: #ccc; cursor: default; background: #fff; }
+.btn-small { padding: 3px 12px; font-size: 14px; }
+
+/* トップ */
+.hero { padding: 24px 0 8px; }
+.hero h1 { font-size: 22px; line-height: 1.4; margin: 0 0 4px; }
+.hero p { color: #666; margin: 0; }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ddd;
+}
+.tabs a.active { color: #222; font-weight: bold; text-decoration: none; }
+
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-list li { border-bottom: 1px solid #eee; }
+.post-card {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  color: #222;
+  text-decoration: none;
+}
+.post-card:hover h2 { text-decoration: underline; }
+.post-card h2 { font-size: 16px; margin: 2px 0; color: #0645ad; }
+.thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  flex-shrink: 0;
+}
+
+/* 共通パーツ */
+.card { margin-bottom: 16px; }
+.meta { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.tag { color: #666; }
+.tag::before { content: "["; }
+.tag::after { content: "]"; }
+.badge.solved { color: #18794e; }
+.badge.open { color: #666; }
+.sub { color: #666; font-size: 13px; margin: 0; }
+.small { color: #666; font-size: 13px; }
+.body { white-space: pre-wrap; word-break: break-word; }
+.page-title { font-size: 22px; margin: 24px 0 16px; }
+.section-title {
+  font-size: 17px;
+  margin: 32px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ddd;
+}
+.center { text-align: center; }
+
+/* 質問の詳細 */
+.question h1 { font-size: 21px; margin: 6px 0 2px; }
+.photo { border: 1px solid #ddd; margin-top: 8px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.actions form { margin: 0; }
+.reply { padding: 8px 0 8px 12px; border-left: 3px solid #ddd; }
+
+/* フォーム */
+.form label { display: block; margin-bottom: 14px; }
+.form input[type="text"], .form select, .form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border: 1px solid #aaa;
+  border-radius: 2px;
+  font: inherit;
+  background: #fff;
+}
+.form input[type="file"] { display: block; margin-top: 4px; }
+.error {
+  color: #c00;
+  border: 1px solid #c00;
+  padding: 8px 12px;
+}
+
+.empty { text-align: center; padding: 40px 0; color: #666; }
+.empty-small { color: #666; }
+
+/* 使い方ページ */
+.steps { padding-left: 0; list-style: none; }
+.steps h2, .rules h2 { font-size: 17px; margin: 0 0 4px; }
+.steps p { margin: 0; }
+.rules ul { margin: 0; padding-left: 1.2em; }
+
+/* フッター */
+.site-footer {
+  border-top: 1px solid #ddd;
+  margin-top: 48px;
+  padding: 16px 0;
+  color: #666;
+  font-size: 13px;
+}
+.site-footer p { margin: 0 0 2px; }
+
+.sp { display: none; }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 19px; }
+  .sp { display: inline; }
+}

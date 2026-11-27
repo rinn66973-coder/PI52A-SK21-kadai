@@ -1,0 +1,15 @@
+# 秘密の情報（絶対に GitHub に上げない）
+.env
+*.env
+*.PublishSettings
+*.publishsettings
+local.settings.json
+
+# ローカルで試したときのデータ
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

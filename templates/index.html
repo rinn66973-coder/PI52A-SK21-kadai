@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>テスト前の「わからない」を、<br class="sp">写真1枚で質問しよう</h1>
+  <p>問題集のページを撮って投稿するだけ。わかる人が答えてくれます。</p>
+</section>
+
+<nav class="tabs" aria-label="科目">
+  <a href="{{ url_for('index') }}" class="{{ 'active' if not current }}">すべて</a>
+  {% for s in subjects %}
+  <a href="{{ url_for('index', subject=s) }}" class="{{ 'active' if current == s }}">{{ s }}</a>
+  {% endfor %}
+</nav>
+
+{% if posts %}
+<ul class="post-list">
+  {% for p in posts %}
+  <li>
+    <a class="post-card" href="{{ url_for('detail', post_id=p.id) }}">
+      {% if p.image %}
+      <img class="thumb" src="{{ url_for('image', name=p.image) }}" alt="" loading="lazy">
+      {% endif %}
+      <div class="post-card-body">
+        <div class="meta">
+          <span class="tag">{{ p.subject }}</span>
+          {% if p.solved %}<span class="badge solved">解決済み</span>
+          {% else %}<span class="badge open">回答募集中</span>{% endif %}
+        </div>
+        <h2>{{ p.title }}</h2>
+        <p class="sub">
+          {{ p.nickname }} ・ {{ p.created | jtime }}
+          ・ 回答 {{ p.reply_count }} ・ 知りたい {{ p.metoo }}
+        </p>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="empty">
+  <p>{{ current ~ 'の' if current }}質問はまだありません。</p>
+  <a class="btn" href="{{ url_for('new_post', subject=current or '') }}">最初の質問をする</a>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index', subject=post.subject) }}">← {{ post.subject }}の質問一覧へ</a></p>
+
+<article class="card question">
+  <div class="meta">
+    <span class="tag">{{ post.subject }}</span>
+    {% if post.solved %}<span class="badge solved">解決済み</span>
+    {% else %}<span class="badge open">回答募集中</span>{% endif %}
+  </div>
+  <h1>{{ post.title }}</h1>
+  <p class="sub">{{ post.nickname }} ・ {{ post.created | jtime }}</p>
+  <p class="body">{{ post.body }}</p>
+  {% if post.image %}
+  <a href="{{ url_for('image', name=post.image) }}" target="_blank" rel="noopener">
+    <img class="photo" src="{{ url_for('image', name=post.image) }}" alt="質問の問題の写真">
+  </a>
+  {% endif %}
+
+  <div class="actions">
+    <form method="post" action="{{ url_for('metoo', post_id=post.id) }}">
+      <button class="btn btn-outline" type="submit" {{ 'disabled' if metoo_done }}>
+        わたしも知りたい {{ post.metoo }}
+      </button>
+    </form>
+    {% if is_owner %}
+    <form method="post" action="{{ url_for('solved', post_id=post.id) }}">
+      <button class="btn {{ 'btn-outline' if post.solved }}" type="submit">
+        {{ '解決済みを取り消す' if post.solved else '解決！' }}
+      </button>
+    </form>
+    {% endif %}
+  </div>
+</article>
+
+<section id="replies">
+  <h2 class="section-title">回答 {{ replies | length }}件</h2>
+  {% for r in replies %}
+  <div class="card reply">
+    <p class="sub">{{ r.nickname }} ・ {{ r.created | jtime }}</p>
+    <p class="body">{{ r.body }}</p>
+  </div>
+  {% else %}
+  <p class="empty-small">まだ回答がありません。わかる人は教えてあげてね！</p>
+  {% endfor %}
+</section>
+
+<section id="reply">
+  <h2 class="section-title">回答する</h2>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form class="card form" method="post" action="{{ url_for('reply', post_id=post.id) }}">
+    <label>ニックネーム（なくてもOK）
+      <input type="text" name="nickname" maxlength="20" placeholder="名無しの高校生">
+    </label>
+    <label>答え・ヒント
+      <textarea name="body" rows="5" maxlength="1000" required
+                placeholder="答えだけでなく、考え方も書くと喜ばれるよ"></textarea>
+    </label>
+    <button class="btn" type="submit">回答する</button>
+  </form>
+</section>
+{% endblock %}

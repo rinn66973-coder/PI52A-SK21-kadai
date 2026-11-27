@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}質問する{% endblock %}
+{% block content %}
+<h1 class="page-title">質問する</h1>
+
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+<form class="card form" method="post" enctype="multipart/form-data">
+  <label>科目
+    <select name="subject" required>
+      <option value="">選んでください</option>
+      {% for s in subjects %}
+      <option value="{{ s }}" {{ 'selected' if form.subject == s }}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+
+  <label>ニックネーム（なくてもOK）
+    <input type="text" name="nickname" maxlength="20" value="{{ form.nickname }}" placeholder="名無しの高校生">
+  </label>
+
+  <label>タイトル
+    <input type="text" name="title" maxlength="50" required value="{{ form.title }}"
+           placeholder="例：二次関数の最大値の求め方がわかりません">
+  </label>
+
+  <label>質問の内容
+    <textarea name="body" rows="6" maxlength="1000" required
+              placeholder="どこまでわかって、どこからわからないかを書くと、答えてもらいやすいよ">{{ form.body }}</textarea>
+  </label>
+
+  <label>問題の写真（なくてもOK・5MBまで）
+    <input type="file" name="image" accept="image/png,image/jpeg,image/gif,image/webp">
+  </label>
+  <p class="small">顔や名前、学校名が写らないように気をつけてね。</p>
+
+  <button class="btn" type="submit">質問を投稿する</button>
+</form>
+{% endblock %}
